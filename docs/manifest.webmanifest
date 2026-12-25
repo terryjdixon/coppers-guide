@@ -1,0 +1,23 @@
+{
+ "name": "Coppers Guide",
+ "short_name": "Coppers Guide",
+ "description": "Unofficial offence and powers aide-memoire for England and Wales. 1,742 offences, What power? scenarios, PACE Codes library and exam practice. Works offline.",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
