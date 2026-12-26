@@ -193,7 +193,7 @@ function settingsPage(){const app=$('app');
  section('Text size',rows([['standard','Standard'],['large','Large'],['xl','Extra large']].map(([v,n])=>[n,prefs.get('textSize','standard')===v?'Selected':'',()=>{prefs.set('textSize',v);applyPrefs();render()}])));
  section('Glove mode',rows([['1','On: bigger tap targets'],['0','Off']].map(([v,n])=>[n,prefs.get('gloves','0')===v?'Selected':'',()=>{prefs.set('gloves',v);applyPrefs();render()}])));
  section('Saved on this device',rows([['Clear favourites and recents','Removes pins and recently viewed offences',()=>{store.set('pins',[]);store.set('recent',[]);toast('Cleared')}],['Clear search history','Removes recent searches',()=>{store.set('searches',[]);toast('Cleared')}]]));
- app.append(el('p','Coppers Guide v2.6 (store). Unofficial offence and powers aide-memoire for England and Wales, formerly Offence Guide. Legal content checked 24 December 2026. Content checked 24 December 2026. Commencement changes fast: check the 2026 law changes page in Tools. Always check CPS guidance, legislation and force policy. Do not enter case or personal details.','warn'))}
+ app.append(el('p','Coppers Guide v2.7 (store). Unofficial offence and powers aide-memoire for England and Wales, formerly Offence Guide. Legal content checked 24 December 2026. Content checked 24 December 2026. Commencement changes fast: check the 2026 law changes page in Tools. Always check CPS guidance, legislation and force policy. Do not enter case or personal details.','warn'))}
 const ticks={},chats={};let stack=[{v:'root',nav:0}];
 const top_=()=>stack[stack.length-1];
 function go(s){top_().y=scrollY;s.nav=s.nav??top_().nav;stack.push(s);render();scrollTo(0,0)}
@@ -392,7 +392,7 @@ function offence(s){const o=s.o,app=$('app'),g=el('div',null,'glance'),m=o[3].ma
  if(s.tab===1)checklist(o[1]+'a'+getRole(),[...o[5].split('|'),...FIRST.split('|'),...ROLEACT[getRole()].map(x=>getRole()+': '+x)]);
  if(s.tab===2)app.append(prose(powers(o)));
  if(s.tab===3)app.append(prose(o[6].split('|')));
- if(s.tab===4){W[o[1]].split(' || ').forEach(w=>{const t=w.startsWith('Between')?w:'On [date] at [place] '+w,c=el('div',null,'text');c.append(el('p',t));app.append(c,btn('Copy wording',()=>copy(t),'primary'),btn('Share wording',()=>shareText(t),'secondary'))});app.append(el('p','Draft only. Check the CPS or force charging standard and code.','warn'))}
+ if(s.tab===4){const ws=W[o[1]]?W[o[1]].split(' || '):[draftWording(o)];ws.forEach(w=>{const t=w.startsWith('Between')||w.startsWith('On [date]')?w:'On [date] at [place] '+w,c=el('div',null,'text');c.append(el('p',t));app.append(c,btn('Copy wording',()=>copy(t),'primary'),btn('Share wording',()=>shareText(t),'secondary'))});app.append(el('p',W[o[1]]?'Draft only. Check the CPS or force charging standard and code.':'Generated draft from the points to prove. Adapt the particulars to the facts and check the CPS or force charging standard and code before use.','warn'))}
  srcLink(2)}
 const wait={};let seq=0;
 window.__reply=(id,ok,text)=>{const w=wait[id];delete wait[id];if(w)w(ok,text)};
@@ -419,7 +419,7 @@ function guideFor(t,ctx){const g=GUIDE[(ctx.o?ctx.o[1]:ctx.d[1])+'||'+t];if(g)re
 function pointView(s){const app=$('app'),t=s.t,ctx=s.ctx,c=el('div',null,'glance');c.append(el('b',t));app.append(c);const gs=guideFor(t,ctx);
  app.append(el('h2','Guidance'));
  if(gs.length)gs.forEach(x=>{const d=el('div',null,'text');d.append(el('p',x));app.append(d)});
- else app.append(prose([ctx.o?'No specific note for this wording yet. See the enquiries and defences for this offence, .':'See the source for this point: '+ctx.d[2]+'. Use the Sources page for the official guidance, .']));
+ else app.append(prose([ctx.o?'No specific note for this wording yet. See the enquiries and defences for this offence.':'See the source for this point: '+ctx.d[2]+'. Use the Sources page for the official guidance, .']));
  if(ctx.o){const back=tab=>()=>{stack.pop();top_().tab=tab;render();scrollTo(0,0)};app.append(btn('Enquiries and actions',back(1),'primary'),btn('Defences and traps',back(3),'primary'))}
  else srcLink(/PACE/.test(ctx.d[2])?3:0)}
 function welcome(){const app=$('app'),head=$('head'),bar=el('div',null,'title');$('nav').replaceChildren();const bm2=el('span','','brandmark');bm2.innerHTML=LOGO;bar.append(bm2,el('h1','Coppers Guide'));head.append(bar);
@@ -463,4 +463,9 @@ function rolePage(){const app=$('app'),role=getRole(),bar=el('div',null,'seg');b
  const g={};ROLEDATA[role].forEach(d=>(g[d[0]]=g[d[0]]||[]).push(dutyRow(d)));for(const k in g)section(k,rows(g[k]));
  const also=ROLEALSO[role].map(nm=>D.find(d=>d[1]===nm)).filter(Boolean).map(dutyRow);if(also.length)section('Also see',rows(also));
 }
+
+/*WORDING_FALLBACK_V27*/
+function draftWording(o){const pts=o[4].split('|').map(x=>x.trim()).filter(Boolean);
+ const particulars=pts.length?pts.join('; '):o[1];
+ return 'On [date] at [place] committed the offence of '+o[1].charAt(0).toLowerCase()+o[1].slice(1)+', contrary to '+o[2]+'. Particulars: '+particulars+'.'}
 </script>
