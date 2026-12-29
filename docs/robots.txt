@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coppersguide.co.uk/sitemap.xml

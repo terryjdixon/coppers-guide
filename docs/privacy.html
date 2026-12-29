@@ -1,24 +1,33 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coppers Guide — Privacy Policy</title>
-<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#14213d}h1{color:#0b1f3a}h2{margin-top:1.6rem}</style>
+<meta name="description" content="Coppers Guide privacy policy: no account, no analytics or tracking. Favourites, recents and scores stay on your device; only a vehicle check sends a registration to DVLA.">
+<link rel="canonical" href="https://coppersguide.co.uk/privacy.html">
+<link rel="icon" href="favicon.png">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#14213d}h1{color:#0b1f3a}h2{margin-top:1.6rem}a{color:#0b4f8a}.back{display:inline-block;margin-bottom:1rem;font-weight:600}</style>
 </head><body>
+<a class="back" href="./">← Back to Coppers Guide</a>
 <h1>Coppers Guide — Privacy Policy</h1>
-<p><em>Last updated: 28 December 2026</em></p>
+<p><em>Last updated: 29 December 2026</em></p>
 <p>Coppers Guide is an unofficial aide-memoire for police officers in England and Wales. It is not produced or endorsed by any police force or government body.</p>
 <h2>What the app collects</h2>
 <ul>
 <li>No account is required and the app has no sign-in.</li>
-<li>No analytics, advertising, tracking or third-party SDKs are included.</li>
-<li>Favourites, recent searches, your selected rank, display settings and exam scores are stored only on your device (app local storage). They are not transmitted to the developer. Clearing app data or uninstalling removes them.</li>
+<li>No analytics, advertising, tracking or third-party SDKs are included, and the app and this website load no web fonts or third-party scripts — everything is served from coppersguide.co.uk itself.</li>
+<li>The following are stored only on your device (app local storage) and are never transmitted to the developer: favourites, recently viewed offences, recent searches, your selected rank, display settings (text size and glove mode) and exam best scores. You can clear favourites, recents and search history in the app's Settings; clearing app data or uninstalling removes everything.</li>
 </ul>
 <h2>Vehicle check (the only network feature)</h2>
 <ul>
-<li>When you run a vehicle check, the registration number you enter is sent over HTTPS to the developer's Cloudflare Worker, which queries the DVLA Vehicle Enquiry Service and returns tax and MOT status and basic vehicle details to the app.</li>
-<li>The registration is used only to answer that check. The developer does not build a database of checked registrations. Cloudflare and DVLA may process the request under their own privacy policies and standard server logging.</li>
-<li>If you never use the vehicle check, the app makes no network requests of its own. Links to official websites (for example GOV.UK) open in your browser when you tap them.</li>
+<li>When you run a vehicle check, the registration number you enter is sent over HTTPS to the developer's checker running on Cloudflare, which queries the DVLA Vehicle Enquiry Service and returns tax and MOT status and basic vehicle details to the app.</li>
+<li>To avoid repeat DVLA lookups, the result is cached for up to 1 hour under a hashed (scrambled) version of the registration, so the cache does not hold a readable list of registrations. The developer does not build a database of checked registrations or of who checked them. Cloudflare and DVLA may process the request under their own privacy policies and standard server logging.</li>
+<li>The GOV.UK tax and MOT buttons open the official GOV.UK service in your browser; the MOT button carries the registration in the link so the result opens directly, and the registration is copied to your clipboard so you can paste it into the tax check.</li>
+<li>If you never use the vehicle check, the app makes no network requests of its own once it has loaded. Links to official websites (for example GOV.UK) open in your browser when you tap them, under those sites' own privacy policies.</li>
 </ul>
+<h2>This website</h2>
+<p>The website sets no cookies and runs no analytics. The hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability, as most web hosts do.</p>
 <h2>What not to enter</h2>
 <p>Do not enter case details, names or other personal data into the app. It is a reference tool, not a case system.</p>
 <h2>Children</h2>
@@ -26,5 +35,6 @@
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be published at this address with a new date.</p>
 <h2>Contact</h2>
-<p>support@coppersguide.co.uk</p>
+<p><a href="mailto:support@coppersguide.co.uk">support@coppersguide.co.uk</a></p>
+<p><a href="./">← Back to Coppers Guide</a> · <a href="app/">Open the app</a></p>
 </body></html>
