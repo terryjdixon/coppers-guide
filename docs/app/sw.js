@@ -1,8 +1,8 @@
-// Coppers Guide service worker v3.6
+// Coppers Guide service worker v3.9
 // HTML/navigation: network-first (fresh legal content when online, cache offline).
 // Static assets: cache-first. Only GET same-origin 200 responses are cached.
 // The vehicle-check host is never intercepted or cached.
-const C = 'coppers-guide-v36';
+const C = 'coppers-guide-v39';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
